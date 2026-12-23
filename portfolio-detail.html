@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Detail - Jinutcha Sukserm</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <style>
+        .detail-stage {
+            position: relative;
+            max-width: 92%;
+            margin: 0 auto;
+            padding: 30px 64px;
+        }
+
+        .detail-container {
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .side-nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 900;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(92, 23, 86, 0.88);
+            color: #e6d8e8;
+            border: 1px solid #9e2a93;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 28px;
+            line-height: 1;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .side-nav-btn:hover {
+            background: #6d1d66;
+            color: #fff;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .side-nav-prev {
+            left: 16px;
+        }
+
+        .side-nav-next {
+            right: 16px;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .detail-header h1 {
+            font-size: 2.5rem;
+            color: #c456ba;
+            margin: 0;
+        }
+
+        .back-button {
+            background: #53174e;
+            color: #e8dce9;
+            border: 1px solid #8b2882;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .back-button:hover {
+            background: #77216f;
+            color: #fff;
+        }
+
+        .detail-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .detail-media {
+            width: 100%;
+        }
+
+        .detail-media img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .detail-media video,
+        .detail-media iframe {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .download-game-wrap {
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .download-game-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: auto;
+            box-sizing: border-box;
+            background: #4a154b;
+            color: #eadbe9;
+            padding: 10px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border: 1px solid #8c2883;
+            transition: background 0.25s, transform 0.2s, border-color 0.25s;
+        }
+
+        .download-game-btn:hover {
+            background: #6c1f67;
+            border-color: #b643ab;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .media-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .media-gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .media-gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .detail-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .category-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .category-badge {
+            background: #53174e;
+            color: #e8dce9;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border: 1px solid #8b2882;
+            display: inline-block;
+        }
+
+        .sub-tag-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+
+        .sub-tag-badge {
+            background: rgba(58, 58, 58, 0.85);
+            color: #aca1b1;
+            padding: 2px 10px;
+            border-radius: 14px;
+            font-size: 0.75rem;
+            font-weight: 400;
+            border: 1px solid #141414;
+            display: inline-block;
+        }
+
+        .detail-desc {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: #d6cdd8;
+            white-space: pre-line;
+            margin: 0;
+        }
+
+        .detail-inline-link {
+            color: #ff66e6;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+        }
+
+        .detail-inline-link:hover,
+        .detail-inline-link:focus-visible {
+            color: #ffd1f8;
+            text-shadow: 0 0 10px rgba(255, 102, 230, 0.55);
+        }
+
+        .detail-section {
+            background: rgba(158, 42, 147, 0.12);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #9e2a93;
+        }
+
+        .detail-section h3 {
+            color: #c456ba;
+            margin-top: 0;
+        }
+
+        .detail-section p {
+            margin: 10px 0;
+            color: #ccc;
+        }
+
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .tool-icon-card {
+            width: 64px;
+            aspect-ratio: 1 / 1;
+            padding: 8px;
+            border-radius: 12px;
+            background: rgba(20, 20, 20, 0.85);
+            border: 1px solid rgba(158, 42, 147, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .tool-icon-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .external-link {
+            background: #53174e;
+            color: #e8dce9;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            border: 1px solid #8b2882;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        .external-link:hover {
+            background: #77216f;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .detail-stage {
+                max-width: 100%;
+                padding: 20px 16px 76px;
+            }
+
+            .side-nav-btn {
+                top: auto;
+                bottom: 16px;
+                transform: none;
+                width: 44px;
+                height: 44px;
+            }
+
+            .side-nav-btn:hover {
+                transform: scale(1.06);
+            }
+
+            .detail-content {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .detail-header h1 {
+                font-size: 2rem;
+            }
+
+            .media-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #c456ba;
+        }
+
+        .error {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 8px;
+            margin: 20px;
+        }
+
+        .media-thumbnail {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.2s, border-color 0.2s;
+            background: #111;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            margin: 0 !important;
+        }
+
+        .media-thumbnail:hover {
+            transform: scale(1.04);
+        }
+
+        .media-thumbnail.active-thumbnail {
+            border-color: #9e2a93;
+            box-shadow: 0 0 8px rgba(158, 42, 147, 0.55);
+        }
+
+        .play-badge {
+            position: absolute;
+            bottom: 4px;
+            left: 4px;
+            right: 4px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #d68cd1;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 3px;
+            padding: 2px 0;
+        }
+
+        .media-thumbnail.thumb-3d .play-badge {
+            color: #00e5ff;
+        }
+
+        .status-section {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 15px;
+            padding: 12px 0 !important;
+            background: transparent;
+            border-left: none;
+        }
+
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .status-completed {
+            background: rgba(46, 213, 115, 0.15);
+            color: #2ed573;
+            border: 1px solid #2ed573;
+            box-shadow: 0 0 8px rgba(46, 213, 115, 0.3);
+        }
+
+        .status-in-progress {
+            background: rgba(255, 171, 0, 0.15);
+            color: #ffab00;
+            border: 1px solid #ffab00;
+            box-shadow: 0 0 8px rgba(255, 171, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <span class="welcome-text" data-i18n="welcome">Welcome to Jinutcha Sukserm's Portfolio</span>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link" data-i18n="navProfile">Profile</a>
+                <a href="index.html#skills" class="nav-link" data-i18n="navSkills">Skills</a>
+                <a href="index.html#portfolio" class="nav-link" data-i18n="navPortfolio">Portfolio</a>
+                <a href="index.html#contact" class="nav-link" data-i18n="navContact">Contact</a>
+            </nav>
+            <div id="lang-toggle-btn" class="lang-switch" role="group" aria-label="Language switcher">
+                <button type="button" class="lang-option" data-lang-option="th">TH</button>
+                <button type="button" class="lang-option" data-lang-option="en">EN</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-stage">
+        <a id="prev-project-btn" href="#" class="side-nav-btn side-nav-prev" aria-label="Previous project">‹</a>
+        <a id="next-project-btn" href="#" class="side-nav-btn side-nav-next" aria-label="Next project">›</a>
+
+        <div class="detail-container">
+            <div class="detail-header">
+                <div>
+                    <h1 id="detail-title" data-i18n="loading">Loading...</h1>
+                    <div id="detail-categories" class="category-badges"></div>
+                    <div id="detail-tags" class="sub-tag-badges"></div>
+                </div>
+                <a href="index.html#portfolio" class="back-button" data-i18n="backToPortfolio">← Back to Portfolio</a>
+            </div>
+
+            <div id="detail-content" class="detail-content">
+                <div class="loading" data-i18n="loading">Loading portfolio details...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="lang.js"></script>
+    <script src="portfolio-data.js"></script>
+    <script src="portfolio-detail.js"></script>
+</body>
+
+</html>
